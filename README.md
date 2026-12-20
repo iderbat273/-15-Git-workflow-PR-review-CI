@@ -79,7 +79,7 @@ PR #1: https://github.com/iderbat273/-15-Git-workflow-PR-review-CI/pull/1 (squas
 - `divide` — `b == 0` үед `IllegalArgumentException("0-д хуваах боломжгүй")`, `Integer.MIN_VALUE / -1` үед `ArithmeticException`, тэг рүү таслана (`divide(-7, 2) == -3`).
 - Тест: multiply 4 (эерэг, 0, сөрөг, overflow), divide 4 (энгийн, `-7/2`, `assertThrows` 0-д хуваах + мессеж, `MIN_VALUE/-1`). Локал: `results/mvn-verify-pr1.txt` — `Tests run: 12, Failures: 0`.
 
-Review-ийн олдворууд (PR #1-ийн мөрүүд дээрх inline сэтгэгдэл; дэлгэрэнгүй `review-ai.md`):
+Review-ийн олдворууд (PR #1-ийн мөрүүд дээрх inline сэтгэгдэл): эхний 4 нь AI review (`review-ai.md`), сүүлийн 2 нь өөрийн review:
 
 | Олдвор | Checklist-ийн чиглэл | Авторын хариу |
 |--------|----------------------|---------------|
@@ -87,6 +87,8 @@ Review-ийн олдворууд (PR #1-ийн мөрүүд дээрх inline с
 | `Calculator.java:35` — `divide(Integer.MIN_VALUE, -1)` нь `Integer.MIN_VALUE` буцаана | 1. Зөв байдал (BVA) | **Зассан** — тусгай шалгалт + `divideMinValueByMinusOneThrows` тест (`Math.divideExact` нь Java 18+) |
 | `Calculator.java:33` — `ArithmeticException` илүү тохирох биш үү? | 5. Дизайн | **Няцаасан** — даалгаврын TODO `IllegalArgumentException`-ийг шаардсан; `b = 0` бол буруу аргумент |
 | `CalculatorTest.java:70` — `divide(0, 0)`, `divide(-5, 0)`-г ч тестлэх | 2. Тестүүд | **Няцаасан** (худал дохио) — `b == 0` салаа `a`-аас хамааралгүй, ижил эквивалент анги |
+| `CalculatorTest.java:70` — `divide(7, -2)` (хуваагч сөрөг) тестлээгүй *(өөрийн review)* | 2. Тестүүд | **Няцаасан** — `-7/2` тест тэг рүү таслалтыг шалгасан; `7/-2` нь ижил эквивалент анги |
+| `Calculator.java:27` — `multiplyExact`-ийн overflow зан төлөв javadoc-д ойлгомжтой юу? *(өөрийн review)* | 3. Уншигдах байдал | **Зөвшөөрсөн, өөрчлөлт шаардлагагүй** — `@throws ArithmeticException` мөр үүнийг тодорхой илэрхийлсэн |
 
 ## Хэсэг 4: PR #2 — улаан CI-ийг зориуд үзэх
 
